@@ -61,5 +61,7 @@ Le fichier `api/cleanup.ts` est une fonction serveur Vercel protégée par `CRON
 - Schéma Supabase initial, RLS, bucket privé et garde-fou de transitions.
 - Fonction Vercel de nettoyage planifié, déclenchée par Supabase Cron toutes les heures.
 - Parcours client de commande avec génération d'URL d'upload signée et reprise idempotente des envois.
+- API administrateur authentifiée pour les boutiques et les commandes.
+- Première interface de suivi des commandes avec notifications Realtime.
 
-Les flux complets de boutique, création de commande, upload avec reprise, gestion détaillée des commandes, Realtime, impression et affiche QR restent à implémenter et à tester.
+Le parcours public de commande et l'upload signé sont en place. Le tableau de bord dispose d'une première liste de commandes, de filtres, de détails, de liens signés temporaires, de changements d'état et d'une écoute Realtime. La création guidée de boutique, les paramètres complets, les statistiques, l'impression multi-fichiers et l'affiche QR restent à finaliser et à tester.
