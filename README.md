@@ -35,9 +35,14 @@ Ne jamais exposer `SUPABASE_SERVICE_ROLE_KEY` ni `CRON_SECRET` au navigateur ou 
 
 ## Nettoyage automatique
 
-Le fichier `vercel.json` planifie `/api/cleanup` toutes les heures. La fonction vérifie le secret Bearer, récupère les commandes expirées, supprime d'abord leurs fichiers dans le bucket privé puis supprime les lignes en base. Les échecs sont inscrits dans `cleanup_logs` pour permettre une nouvelle tentative lors du prochain passage.
+Le fichier `api/cleanup.ts` est une fonction serveur Vercel protégée par `CRON_SECRET`. Le planning horaire est délégué à Supabase Cron dans `supabase/schedules/cleanup_hourly.sql`, afin de ne pas dépendre de la fréquence Cron autorisée par le plan Vercel Hobby.
 
-Le nettoyage est donc exécuté au plus tard lors du prochain passage planifié après l'expiration, et non à la seconde exacte des 24 heures.
+1. Dans Supabase, activer les extensions `pg_cron`, `pg_net` et Vault.
+2. Définir `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` et `CRON_SECRET` dans les variables d'environnement Vercel.
+3. Dans `cleanup_hourly.sql`, remplacer les deux valeurs factices par l'URL de production et le même `CRON_SECRET` que dans Vercel. Exécuter ce script une seule fois dans Supabase SQL Editor.
+4. Vérifier les exécutions dans Supabase > Integrations > Cron.
+
+À chaque exécution, la fonction supprime d'abord les fichiers du bucket privé, puis les commandes expirées. Les échecs sont inscrits dans `cleanup_logs` pour une nouvelle tentative au passage suivant. La suppression est déclenchée au premier passage réussi après `expires_at` ; elle n'est donc pas garantie à la seconde exacte des 24 heures.
 
 ## Sécurité
 
@@ -54,6 +59,7 @@ Le nettoyage est donc exécuté au plus tard lors du prochain passage planifié 
 - Préférences de thème, accents, langues et direction RTL.
 - Connexion Google et routes de tableau de bord protégées.
 - Schéma Supabase initial, RLS, bucket privé et garde-fou de transitions.
-- Fonction Vercel de nettoyage planifié.
+- Fonction Vercel de nettoyage planifié, déclenchée par Supabase Cron toutes les heures.
+- Parcours client de commande avec génération d'URL d'upload signée et reprise idempotente des envois.
 
 Les flux complets de boutique, création de commande, upload avec reprise, gestion détaillée des commandes, Realtime, impression et affiche QR restent à implémenter et à tester.
