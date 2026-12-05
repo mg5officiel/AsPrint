@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Activity, Bell, ClipboardList, Languages, LayoutDashboard, Moon, Printer, Settings, ShieldCheck, Store, Sun } from 'lucide-react'
 import Login from './pages/Login'
 import AuthCallback from './pages/AuthCallback'
+import ClientOrder from './pages/ClientOrder'
 import { supabase } from './lib/supabase'
 
 type Theme = 'light' | 'dark'
@@ -99,6 +100,7 @@ function ProtectedDashboard() {
 
 export default function App() {
   return <Routes>
+    <Route path="/b/:shopSlug" element={<ClientOrder/>}/>
     <Route path="/login" element={<Login/>}/>
     <Route path="/auth/callback" element={<AuthCallback/>}/>
     <Route path="/dashboard" element={<ProtectedDashboard/>}/>
