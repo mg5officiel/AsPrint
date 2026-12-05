@@ -112,7 +112,7 @@ export default function ClientOrder() {
         const signResponse = await fetch('/api/upload-url', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ orderId: currentOrder.id, fileName: item.file.name, mimeType: item.file.type || mimeFallback(item.file.name), fileSize: item.file.size })
+          body: JSON.stringify({ orderId: currentOrder.id, clientFileId: item.id, fileName: item.file.name, mimeType: item.file.type || mimeFallback(item.file.name), fileSize: item.file.size })
         })
         const signed = await signResponse.json()
         if (!signResponse.ok) throw new Error(signed.error || 'Impossible de préparer le fichier.')
